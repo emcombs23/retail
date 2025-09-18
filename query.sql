@@ -1,0 +1,26 @@
+select * 
+from online_retail
+limit 10;
+
+SELECT 
+	DATE(InvoiceDate) AS SaleDate, 
+	SUM(Quantity) AS ItemsSold,
+	SUM(SUM(Quantity)) OVER (ORDER BY DATE(InvoiceDate)) AS RunningTotal
+FROM online_retail
+GROUP BY SaleDate
+ORDER BY SaleDate;
+
+
+SELECT SaleDate, ItemsSold,
+    SUM(ItemsSold) OVER (ORDER BY SaleDate) AS RunningTotal
+FROM (
+    SELECT DATE(InvoiceDate) AS SaleDate, SUM(Quantity) AS ItemsSold
+    FROM online_retail
+    GROUP BY SaleDate
+) AS DailySales
+ORDER BY SaleDate;
+
+SELECT DATE(InvoiceDate) AS SaleDate, SUM(Quantity) AS ItemsSold
+FROM online_retail
+GROUP BY SaleDate
+ORDER BY SaleDate;
